@@ -1,0 +1,12 @@
+# Third-party material
+
+| What | Where in this repo | Source | License |
+|---|---|---|---|
+| Lower Manhattan building footprints and heights, taxi trip paths | `data/nyc/buildings.json`, `data/nyc/trips.json`, derived `src/nyc-data.js` | https://github.com/visgl/deck.gl-data (examples/trips) | MIT, Copyright (c) 2017 Uber Technologies, Inc. (`data/nyc/LICENSE`) |
+| Car models (sedan, taxi, police, suv, van, truck, hatchback-sports) and shop buildings (building-a..f) | `assets/kenney/`, converted into `src/assets.js` | Kenney Car Kit and City Kit (Commercial), https://kenney.nl | CC0 1.0 (public domain) |
+| Detail textures: Asphalt 02, Granular Concrete, Red Brick 03, White Sandstone Blocks 02, Forest Ground 01, Dry Ground Rocks, Rock Face 03, Weathered Brown Planks, Roof Slates 02, Bark Brown 02 (by Rob Tuytel, Dario Barresi, Michael Jenkins, Rico Cilliers, Dimitrios Savva) | `assets/tex/` (1024 px) and `assets/tex/s/` (512 px, phones), repacked by `tools/tex_prep.py` | Poly Haven, https://polyhaven.com/textures | CC0 1.0 (public domain) |
+| three.js 0.170 | npm dependency, bundled into `game.js` | https://threejs.org | MIT |
+| Rapier 0.14 (`@dimforge/rapier3d-compat`) | npm dependency, bundled into `game.js` | https://rapier.rs | Apache-2.0 |
+
+Everything else (characters, city generation, nature, effects, audio synthesis, One World Trade Center and Statue of Liberty models) is procedural code written for this project.
+The Statue of Liberty (1886) is modelled from the public-domain monument.

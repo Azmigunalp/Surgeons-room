@@ -1,0 +1,52 @@
+# Surgeon's Room
+
+An open-world browser game. Open a ROOM anywhere in **real Lower Manhattan** and cut anything inside it: skyscrapers, taxis, trees, people. Float the pieces, throw them where you aim, swap places with Shambles, steal hearts, and finish with a cinematic ult. A second character, Blaze, fights with fire.
+
+**Play:** https://azmigunalp.github.io/Surgeons-room/
+
+**VR (Meta Quest browser or PC VR):** https://azmigunalp.github.io/Surgeons-room/?vr
+
+## Features
+- 364 real Lower Manhattan buildings plus infill, a hand-built One World Trade Center, the Statue of Liberty and Battery Park
+- Traffic on the real street network, police chases with an escape mechanic, pedestrians with anime faces
+- Anime cel shading, outlines, painted sky, impact frames and zone ambience
+- Nature zones around the city: golden fields, a cedar forest village, a red canyon and a wooden pier
+- Six hidden fruits (Frost, Storm, Quake, Rubber, Void, Gravity): find one, eat it, gain its power set
+- Hand-animated moves on 1-4 for every character (combo, kicks, dash strike, slam), a dodge roll and a superhero landing
+- A VR mode: the sword is in your right hand, hold the trigger and swing to cut everything along the blade's path
+- Real physics: per-material density and friction, heavy chunks crush cars and people, landings boom by impulse, throws fly faster when light
+- Story mode or free roam, pick a start zone, travel between zones any time (🗺 or M)
+- Arena: a best-of-three duel against a rival fruit user, with any of the eight powers, cooldowns and a target lock
+- People are jointed ragdolls: they tumble, can be cut or thrown mid-air, and get up again if they survive; heavy hits break buildings
+- Missions for both characters, mobile touch controls and an automatic light preset for phones
+
+## Controls
+| | Keyboard and mouse | Touch |
+|---|---|---|
+| Move / run / jump | WASD, Shift, Space (tap = hop) | left joystick (edge = run), JUMP |
+| Moves | 1 combo, 2 kicks, 3 dash strike, 4 slam (Surgeon: click with no ROOM = sword) | HIT, KICK, DASH, SLAM |
+| Lock on a target | T or middle mouse | long-press the target |
+| Roll | Q or Left Ctrl | double-tap the joystick |
+| ROOM (hold = bigger) | R | ROOM |
+| Cut | click | tap |
+| Throw / Shambles / Takt / Mes | V / E / Z / C | buttons |
+| Squeeze a heart / Ult | F / X | SQUEEZE / ULT |
+| Switch power | Tab | ⇄ |
+| Travel | M | 🗺 |
+| Mouse | click locks the mouse to aim, Esc frees it | drag to look |
+
+## VR controls
+Open the VR link in the headset's browser, press Play and allow VR. Controllers, not hand tracking.
+
+| | Left hand | Right hand |
+|---|---|---|
+| Stick | walk where you look (push all the way to run), click = ult | left / right = turn 30 degrees, click = throw everything |
+| Trigger | Mes | hold and swing = cut (no aiming: everything in the ROOM along the swing); without a ROOM it strikes people |
+| Grip | Takt | grab what the sword points at, flick and let go to throw |
+| Buttons | X ROOM (hold = bigger, again = close), Y jump | A sword attack, B Shambles |
+
+
+## Credits
+See [THIRD_PARTY.md](THIRD_PARTY.md). Lower Manhattan building footprints and street paths come from [deck.gl-data](https://github.com/visgl/deck.gl-data) (MIT, Uber Technologies). Car and shop models are from Kenney.nl (CC0). Physics: Rapier (Apache-2.0). Rendering: three.js (MIT).
+
+This repository holds the built game only; the source is private.
