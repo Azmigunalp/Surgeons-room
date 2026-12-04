@@ -13,7 +13,7 @@ An open-world browser game. Open a ROOM anywhere in **real Lower Manhattan** and
 - Nature zones around the city: golden fields, a cedar forest village, a red canyon and a wooden pier
 - Six hidden fruits (Frost, Storm, Quake, Rubber, Void, Gravity): find one, eat it, gain its power set
 - Hand-animated moves on 1-4 for every character (combo, kicks, dash strike, slam), a dodge roll and a superhero landing
-- A VR mode: the sword is in your right hand, hold the trigger and swing to cut everything along the blade's path
+- A VR mode: the sword is in your right hand, swing to cut everything along the blade's path
 - Real physics: per-material density and friction, heavy chunks crush cars and people, landings boom by impulse, throws fly faster when light
 - Story mode or free roam, pick a start zone, travel between zones any time (🗺 or M)
 - Arena: a best-of-three duel against a rival fruit user, with any of the eight powers, cooldowns and a target lock
@@ -36,14 +36,14 @@ An open-world browser game. Open a ROOM anywhere in **real Lower Manhattan** and
 | Mouse | click locks the mouse to aim, Esc frees it | drag to look |
 
 ## VR controls
-Open the VR link in the headset's browser, press Play and allow VR. Controllers, not hand tracking.
+Open the VR link in the headset's browser, press Play and allow VR. Turn your left palm down, hold the rear trigger to charge, then release. The ROOM expands from your body. Charge up to 2.4 seconds for a 75 m radius. With left hand tracking, pinch and release in the same pose. Stay inside to use ROOM powers.
 
 | | Left hand | Right hand |
 |---|---|---|
-| Stick | walk where you look (push all the way to run), click = ult | left / right = turn 30 degrees, click = throw everything |
-| Trigger | Mes | hold and swing = cut (no aiming: everything in the ROOM along the swing); without a ROOM it strikes people |
-| Grip | Takt | grab what the sword points at, flick and let go to throw |
-| Buttons | X ROOM (hold = bigger, again = close), Y jump | A sword attack, B Shambles |
+| Stick | walk where you look (push all the way to run), click = ult | left / right = turn 30 degrees, up / down = move a grabbed piece away / closer, click = throw everything |
+| Trigger | ROOM, palm down | swing the blade freely to cut inside the ROOM or strike within reach |
+| Grip | point at floating debris and hold, reach forward or pull back to adjust distance, release to park it | grab what the sword points at, flick and let go to throw |
+| Buttons | X Mes, palm-down trigger again to close ROOM, Y jump | A squeeze a stolen heart, B Shambles |
 
 
 ## Credits
