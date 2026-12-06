@@ -260,12 +260,12 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
   </div>
 </div>
 <script>/* GitHub Pages lets browsers keep a page for 10 minutes: a cached page reloads once, with a new URL, when a newer build is out */
-(function () { var v = '507686201f'; if (v.indexOf('__') === 0) return;
+(function () { var v = '37f7932e9d'; if (v.indexOf('__') === 0) return;
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
     t = t.trim(); if (!/^[a-f0-9]{10}$/.test(t) || t === v) return;
     try { if (sessionStorage.getItem('sr-upd') === t) return; sessionStorage.setItem('sr-upd', t); } catch (e) { return; }
     var u = new URL(location.href); u.searchParams.set('b', t); location.replace(u.href); }).catch(function () {}); })();
 </script>
-<script src="game.js?v=507686201f"></script>
+<script src="game.js?v=37f7932e9d"></script>
 </body>
 </html>
