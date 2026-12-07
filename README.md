@@ -50,3 +50,5 @@ Open the VR link in the headset's browser, press Play and allow VR. Turn your le
 See [THIRD_PARTY.md](THIRD_PARTY.md). Lower Manhattan building footprints and street paths come from [deck.gl-data](https://github.com/visgl/deck.gl-data) (MIT, Uber Technologies). Car and shop models are from Kenney.nl (CC0). Physics: Rapier (Apache-2.0). Rendering: three.js (MIT).
 
 This repository holds the built game only; the source is private.
+
+Copyright (c) 2026 Azmigunalp. All rights reserved, except the third-party parts listed in THIRD_PARTY.md, which keep their own licences. You may play the game at the links above; copying, modifying or redistributing its code or assets is not permitted.

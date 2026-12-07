@@ -10,6 +10,8 @@
 | Void inward spiral, airborne motion and accretion disc, adapted from Small Magic 2.2.1 `hole.js` and `air.js` | `src/game/0875-void.js` | Small Magic 2.2.1 by Patch | MIT |
 | Directional warm sunlight and cool atmospheric haze, adapted from Small Magic 2.2.1 | `src/game/0155-atmo.js` | Small Magic 2.2.1 by Patch | MIT |
 | Scattered grass distance fade, adapted from Small Magic 2.2.1 | `src/game/045-nature.js` | Small Magic 2.2.1 by Patch | MIT |
+| Seeded foliage-clump distribution, informed by the tree generator | `src/game/04-city.js` | Vegetation Generator by mohamedachrefelouafi | MIT |
+| Tree leaf-clump atlas and bark | `assets/tex/leaves.webp`, `assets/tex/tree_bark.webp` (sources in `assets/fx/src/`) | Generated for this project with OpenAI image generation, processed by `scripts/fxtex.py` | made for this project |
 | Hover mist and soft air streaks, adapted from `src/fx.js` | `src/game/0668-hover.js` | Small Magic 2.2.1 by Patch | MIT |
 | Painted effect textures (smoke and flame atlases, explosion sheet, lightning bolts, shock ring, void disk, damage marks, the crater's inside and lip) and surface textures of the texture loop (`assets/tex/shopfronts.webp`, `food_places.webp`, `window_rooms.webp`: shop, cafe and room interiors seen through glass) | `assets/fx/*.webp` (sources in the private repo) | generated for this project on 2026-12-05 with ChatGPT image generation (OpenAI Codex CLI, the owner's account), cut out by `scripts/fxtex.py` | made for this project |
 | Pedestrian bodies, skins, hair and clothes (`assets/models/people/*.glb`) | made with MakeHuman's Blender add-on MPFB 2.0.18 from the MakeHuman system assets pack | CC0 (makehumancommunity.org; the add-on's code is GPL-3.0-or-later and is not shipped) |
@@ -27,3 +29,7 @@ The tsunami water swell in `src/game/0873-quake.js` is adapted from [AvatarCasti
 
 Effekseer WebGL runtime 1.80.8 is MIT licensed. The explosion is adapted from FireBall.efkproj by Pierre, including its textures, CC0 (Effekseer sample pack).
 
+
+# Clock tick
+
+The tick and tock of the VR slow-motion clock (`src/game/0662-sound.js`, `CLOCK_WAV`) are cut from "clock ticking sound effect" (https://www.youtube.com/watch?v=XT0FLZymGE8), a free sound effect, used at the owner's request (2026-12-07).
