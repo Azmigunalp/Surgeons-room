@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><!-- iPhone has no element full screen: a home-screen icon opens the game without the browser bars -->
 <title>Surgeon's Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +24,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0e1a2b;color:var(--tx
 #tint.on{opacity:1}
 .hud{position:fixed;pointer-events:none;z-index:5;transition:opacity .3s}
 body.cine .hud,body.cine #joy{opacity:0}
-#stats{top:max(12px,env(safe-area-inset-top));left:12px;background:var(--panel);border:1px solid rgba(95,212,255,.35);border-radius:14px;padding:9px 13px;backdrop-filter:blur(6px);max-width:min(300px,48vw)}
+#stats{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));background:var(--panel);border:1px solid rgba(95,212,255,.35);border-radius:14px;padding:9px 13px;backdrop-filter:blur(6px);max-width:min(300px,48vw)}
 #stats h1{margin:0;font:400 14px/1.1 Bungee,sans-serif;color:var(--cyan)}
 #stats .row{display:flex;gap:12px;margin-top:5px;font-size:13px;color:#b9cde0;flex-wrap:wrap}
 #stats b{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}
@@ -68,6 +70,10 @@ body.cutmode #cross{display:none}
 #bShambles{grid-area:sham;font-size:8.5px;border-color:#9b8cff;color:#c9c0ff}
 #bSpike{grid-area:spike;border-color:#c08a5a;color:#f0c39a}
 #bMes{grid-area:mes;border-color:var(--red);color:#ff9aac}
+#bBeam{grid-area:sq;border-color:#5dff9a;color:#9dffc4}
+/* GRAB (phones): held with the left thumb above the joystick, beside CUT, while the right thumb turns the camera to carry it */
+#bGrab{position:fixed;left:calc(max(22px,env(safe-area-inset-left)) + 105px);bottom:calc(max(26px,env(safe-area-inset-bottom)) + 146px);width:58px;height:58px;font-size:11px;border-color:#bff2ff;color:#bff2ff}
+#stam{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;z-index:5;display:none;--k:360deg;--c:#bff2ff;background:conic-gradient(var(--c) var(--k),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(circle,transparent 13px,#000 14px);mask:radial-gradient(circle,transparent 13px,#000 14px)} /* the Surgeon's stamina, round the crosshair (0879-flat.js) */
 #bUlt{grid-area:ult;--u:0deg;border-color:#bfe9ff;color:#dff4ff;background:radial-gradient(circle,var(--panel) 60%,transparent 61%),conic-gradient(#bfe9ff var(--u),rgba(191,233,255,.12) 0)}
 #bUlt.ready{animation:ready 1s infinite;color:#fff}
 #impact{position:fixed;inset:0;z-index:4;pointer-events:none;display:none}
@@ -176,7 +182,7 @@ body:not(.touch) #skills{right:auto;left:50%;bottom:10px;transform:translateX(-5
 body:not(.touch) #keys:not(.min){bottom:76px}
 body:not(.touch) .sk{width:48px;height:48px;font-size:7.5px;border-width:1.5px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none;background-color:rgba(14,26,43,.6)}
 body:not(.touch) #bRoom{width:56px;height:56px;font-size:9px;order:2}
-body:not(.touch) #bHit{order:1}body:not(.touch) #bKick{order:1}body:not(.touch) #bDash{order:1}body:not(.touch) #bSlam{order:1}body:not(.touch) #bThrow{order:3}body:not(.touch) #bShambles{order:4;font-size:6.5px}body:not(.touch) #bSpike{order:5}body:not(.touch) #bMes{order:6}body:not(.touch) #bUlt{order:8}
+body:not(.touch) #bHit{order:1}body:not(.touch) #bKick{order:1}body:not(.touch) #bDash{order:1}body:not(.touch) #bSlam{order:1}body:not(.touch) #bThrow{order:3}body:not(.touch) #bShambles{order:4;font-size:6.5px}body:not(.touch) #bSpike{order:5}body:not(.touch) #bMes{order:6}body:not(.touch) #bGrab{position:relative;left:auto;bottom:auto;order:6;width:48px;height:48px;font-size:7.5px}body:not(.touch) #bBeam{order:7}body:not(.touch) #bUlt{order:8}
 body:not(.touch) #bJump{display:none}
 body:not(.touch) #bCut{position:relative;left:auto;bottom:auto;order:2;width:48px;height:48px;font-size:8px}
 #keys.min{padding:4px 10px;font-size:0}#keys.min kbd,#keys.min br{display:none}#keys.min::after{content:'H  controls';font-size:12px;color:#b9cde0}
@@ -218,13 +224,20 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
 #intro .credit{font-size:11px;line-height:1.45;margin:8px 0 0}
 @media(max-width:640px) and (min-height:521px){#intro{align-items:end;padding:0;background-position:76% top;background-size:auto 49%;background-color:#0a1927}#intro .card{width:100%;max-height:70dvh;border-radius:12px 12px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}#intro h2{margin-bottom:12px}}
 @media(max-height:520px){#intro{padding:6px 12px}#intro .card{width:min(470px,75vw);max-height:calc(100dvh - 12px);padding:14px}#intro h2{font-size:31px;margin:4px 0 10px}#intro details[open] .ctl{display:grid}}
+#rotatePhone{display:none;position:fixed;inset:0;z-index:100;background:#08121c;color:white;place-content:center;text-align:center;font:600 22px system-ui}
+#rotatePhone .rotateIcon{display:block;margin:0 auto 24px;width:42px;height:66px;border:3px solid #97ecd8;border-radius:8px;transform:rotate(90deg)}
+@media (orientation:portrait){body.touch.playing:not(.vr) #rotatePhone{display:grid}}
+#graphicsLost:not([hidden]){position:fixed;inset:0;z-index:110;display:grid;place-content:center;text-align:center;background:#08121c;color:white;font:600 20px system-ui}
+#graphicsLost button{margin:20px auto;padding:12px 24px;font:inherit}
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <div id="tint"></div>
+<div id="rotatePhone"><span class="rotateIcon" aria-hidden="true"></span>Rotate your phone</div>
+<div id="graphicsLost" hidden><span>Graphics stopped. Please reload.</span><button onclick="location.reload()">Reload</button></div>
 <div class="hud" id="stats"><div id="charRow"><h1 id="charName">Surgeon's Room</h1><button id="bSwitch" aria-label="Switch character">⇄ Switch</button></div><div class="row"><span>Cuts <b id="sCut">0</b></span><span>Thrown <b id="sThrow">0</b></span></div><div id="mission"></div></div>
-<div class="hud" id="cross"></div>
+<div class="hud" id="cross"></div><div id="stam"></div>
 <div class="hud" id="hud2"><div id="hudTop"><button id="bFull" aria-label="Full screen" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path class="fsIn" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg></button><button id="bMap" aria-label="Travel to another zone">🗺</button><button id="bSound" aria-label="Sound on or off">🔊</button><div id="stars"></div></div><div id="hp"><div id="hpFill"></div></div><div id="ultBar" aria-label="Ultimate charge"><div id="ultFill"></div></div><canvas id="minimap"></canvas></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="district"></div>
@@ -239,7 +252,7 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
 <div class="hud" id="arenaHud"><div class="side"><span id="aYouName"></span><div class="abar"><i id="aYouFill"></i></div></div><div class="mid"><b id="aRound">ROUND 1</b><span id="aScore">0 : 0</span></div><div class="side r"><span id="aFoeName"></span><div class="abar"><i id="aFoeFill"></i></div></div></div>
 <div id="arenaEnd"><div class="card"><h2 id="arenaEndTitle"></h2><p id="arenaEndSub"></p><button id="arenaRematch">Rematch</button><button id="arenaMenu">Menu</button></div></div>
 <div id="travel"></div>
-<div class="hud" id="keys"><kbd>WASD</kbd> move (hold: run) · <kbd>Space</kbd> jump<br><kbd>R</kbd> DOMAIN (hold: bigger) · <kbd>Click</kbd> sword · <kbd>Shift</kbd> held (in your DOMAIN): cut · <kbd>V</kbd> throw<br><kbd>E</kbd> held: slow time, Teleport to what you aim at · <kbd>Z</kbd> Spire · <kbd>X</kbd> Ult<br><kbd>Tab</kbd> switch character · Click: lock mouse, <kbd>Esc</kbd>: free cursor</div>
+<div class="hud" id="keys"><kbd>WASD</kbd> move (hold: run) · <kbd>Space</kbd> jump<br><kbd>R</kbd> DOMAIN where you aim (hold: bigger) · <kbd>Click</kbd> sword · <kbd>Shift</kbd> held (in your DOMAIN): cut · <kbd>V</kbd> throw<br><kbd>E</kbd> slow time, <kbd>E</kbd> again: Teleport · <kbd>Z</kbd> Spire (hold: row, aim up: tall) · <kbd>C</kbd> rock (hold: 8)<br><kbd>Right mouse</kbd> held: grab, carry (wheel: nearer, farther) · <kbd>F</kbd> beam · <kbd>X</kbd> Ult<br><kbd>Tab</kbd> switch character · Click: lock mouse, <kbd>Esc</kbd>: free cursor</div>
 <div id="joy"><div id="knob"></div></div>
 <div class="hud" id="skills">
   <button class="sk" id="bHit" aria-label="Combo">HIT<span class="k">1</span></button>
@@ -248,6 +261,8 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
   <button class="sk" id="bSlam" aria-label="Slam">SLAM<span class="k">4</span></button>
   <button class="sk" id="bUlt" aria-label="Ultimate">ULT<span class="k">X</span></button>
   <button class="sk" id="bMes" aria-label="Fourth power">POWER<span class="k">C</span></button>
+  <button class="sk" id="bBeam" aria-label="Beam">BEAM<span class="k">F</span></button>
+  <button class="sk" id="bGrab" aria-label="Grab and carry">GRAB<span class="k">RMB</span></button>
   <button class="sk" id="bShambles" aria-label="Teleport">TELEPORT<span class="k">E</span></button>
   <button class="sk" id="bSpike" aria-label="Spire: a rock spike">SPIRE<span class="k">Z</span></button>
   <button class="sk" id="bRoom" aria-label="Open or close DOMAIN">DOMAIN<span class="k">R</span></button>
@@ -278,7 +293,7 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
   </div>
 </div>
 <script>/* GitHub Pages lets browsers keep a page for 10 minutes: a cached page reloads once, with a new URL, when a newer build is out */
-(function () { var v = '2f5ebdd390'; window.SR_VER = v; if (v.indexOf('__') === 0) return;
+(function () { var v = 'b574ac67a8'; window.SR_VER = v; if (v.indexOf('__') === 0) return;
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
     t = t.trim(); if (!/^[a-f0-9]{10}$/.test(t) || t === v) return;
     try { if (sessionStorage.getItem('sr-upd') === t) return; sessionStorage.setItem('sr-upd', t); } catch (e) { return; }
@@ -292,6 +307,6 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
   el.addEventListener('change', function () { try { localStorage.setItem('sr-time', el.value); location.reload(); } catch (e) { el.value = 'day'; } });
 })();
 </script>
-<script src="game.js?v=2f5ebdd390"></script>
+<script src="game.js?v=b574ac67a8"></script>
 </body>
 </html>
