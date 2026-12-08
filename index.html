@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><!-- iPhone has no element full screen: a home-screen icon opens the game without the browser bars -->
 <title>Surgeon's Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +26,7 @@ body.cine .hud,body.cine #joy{opacity:0}
 #stats h1{margin:0;font:400 14px/1.1 Bungee,sans-serif;color:var(--cyan)}
 #stats .row{display:flex;gap:12px;margin-top:5px;font-size:13px;color:#b9cde0;flex-wrap:wrap}
 #stats b{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}
-#heartsBox{color:var(--red)}#heartsBox.pulse{animation:pulse .5s}
+
 @keyframes pulse{40%{transform:scale(1.35)}}
 #mission{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#b9cde0}
 #mission b{color:var(--gold);font-weight:700}
@@ -58,20 +59,27 @@ body.touch .sk .k{display:none}
 #bRoom.on{color:#fff;box-shadow:0 0 28px rgba(95,212,255,.7)}
 #bThrow{grid-area:throw;border-color:var(--gold);color:var(--gold)}
 #bJump{grid-area:jump;width:54px;height:54px;font-size:10px}
+/* CUT (specs/melee-plan.md 6): phones, a toggle above the joystick; the desktop bar, an indicator lit while Shift is held. Only while the Surgeon stands in his own DOMAIN (body.cutok) */
+#bCut{display:none;position:fixed;left:calc(max(22px,env(safe-area-inset-left)) + 37px);bottom:calc(max(26px,env(safe-area-inset-bottom)) + 146px);width:58px;height:58px;font-size:11px;border-color:var(--cyan);color:var(--cyan);--k:0deg;background:radial-gradient(circle,var(--panel) 62%,transparent 63%),conic-gradient(var(--cyan) var(--k),rgba(95,212,255,.12) 0)}
+body.cutok #bCut{display:grid}
+#bCut.on,body.cutmode #bCut{color:#fff;border-color:#fff;box-shadow:0 0 22px rgba(95,212,255,.8)}
+body.cutmode:not(.touch) #stage canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 3v9M16 20v9M3 16h9M20 16h9' stroke='%23000' stroke-opacity='.45' stroke-width='4'/%3E%3Cpath d='M16 3v9M16 20v9M3 16h9M20 16h9' stroke='%237fe3ff' stroke-width='1.6'/%3E%3C/svg%3E") 16 16,crosshair}
+body.cutmode #cross{display:none}
 #bShambles{grid-area:sham;font-size:8.5px;border-color:#9b8cff;color:#c9c0ff}
 #bSpike{grid-area:spike;border-color:#c08a5a;color:#f0c39a}
 #bMes{grid-area:mes;border-color:var(--red);color:#ff9aac}
 #bUlt{grid-area:ult;--u:0deg;border-color:#bfe9ff;color:#dff4ff;background:radial-gradient(circle,var(--panel) 60%,transparent 61%),conic-gradient(#bfe9ff var(--u),rgba(191,233,255,.12) 0)}
 #bUlt.ready{animation:ready 1s infinite;color:#fff}
 #impact{position:fixed;inset:0;z-index:4;pointer-events:none;display:none}
-#impact.on{display:block;-webkit-backdrop-filter:grayscale(1) contrast(9) invert(1);backdrop-filter:grayscale(1) contrast(9) invert(1)}
-#impact.on::after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at var(--cx,50%) var(--cy,50%),transparent 0 2.2deg,rgba(0,0,0,.9) 2.2deg 2.8deg,transparent 2.8deg 4.1deg);-webkit-mask-image:radial-gradient(circle at var(--cx,50%) var(--cy,50%),transparent 0 12%,#000 45%);mask-image:radial-gradient(circle at var(--cx,50%) var(--cy,50%),transparent 0 12%,#000 45%)}
-#impact.on.cut{-webkit-backdrop-filter:grayscale(1) contrast(9) invert(1) sepia(1);backdrop-filter:grayscale(1) contrast(9) invert(1) sepia(1)}
-#impact.on.red{-webkit-backdrop-filter:grayscale(1) contrast(9);backdrop-filter:grayscale(1) contrast(9);background-color:rgba(230,20,40,.55);background-blend-mode:normal}
+#slowfog{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(10,16,28,0) 42%,rgba(10,16,28,.32) 70%,rgba(10,16,28,.62) 100%)} /* the slow-motion window's fogged edges (slowTick) */
+#bShambles.slow{color:#fff;background:radial-gradient(circle,var(--panel) 62%,transparent 63%),conic-gradient(#9b8cff var(--k),rgba(155,140,255,.12) 0)}
+/* phones' impact frame (no post pass): flat flashes only. The backdrop filters and the masked speed lines over the WebGL canvas were
+   the likely cause of iPhone Safari closing the tab on the first cut (owner, 2026-12-08: "it entered but when I cut it exited") */
+#impact.on{display:block;background:rgba(255,246,232,.38)}
+#impact.on.cut{background:rgba(58,34,104,.5)}
+#impact.on.red{background:rgba(230,20,40,.45)}
 #hudTop{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 #bSound{pointer-events:auto;border:1px solid rgba(255,255,255,.3);background:rgba(14,26,43,.6);color:#fff;border-radius:50%;width:30px;height:30px;font-size:14px;line-height:1;cursor:pointer;padding:0}
-#bSqueeze{grid-area:sq;width:58px;height:58px;font-size:8.5px;border-color:var(--red);color:#fff;background:rgba(150,20,40,.75);display:none}
-#bSqueeze.show{display:grid;animation:ready 1.2s infinite}
 #bRoom.fire{border-color:#ff8a3d;color:#ffb27a;font-size:11px;background:radial-gradient(circle,var(--panel) 62%,transparent 63%),conic-gradient(#ff8a3d var(--k),rgba(255,138,61,.12) 0)}
 body.blaze #bThrow,body.blaze #bShambles,body.blaze #bSpike,body.blaze #bMes{border-color:#ff8a3d;color:#ffc59a;font-size:10px}
 body.blaze #stats h1{color:#ff9a5a}
@@ -143,7 +151,14 @@ body.fruit #tint{background:radial-gradient(ellipse at center,transparent 60%,co
 .mode.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,207,90,.35)}
 .zone{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:13.5px;color:#c8d8ea}
 .zone select{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#1d3050;color:var(--txt);font:400 14px Rubik,sans-serif;padding:0 10px}
-#bMap{pointer-events:auto;border:1px solid rgba(255,255,255,.3);background:rgba(14,26,43,.6);color:#fff;border-radius:50%;width:30px;height:30px;font-size:14px;line-height:1;cursor:pointer;padding:0}
+#bMap,#bFull{pointer-events:auto;border:1px solid rgba(255,255,255,.3);background:rgba(14,26,43,.6);color:#fff;border-radius:50%;width:30px;height:30px;font-size:14px;line-height:1;cursor:pointer;padding:0}
+/* full screen: the HUD button (a wider invisible hit area for fingers) and, on phones, one beside Play; hidden in a VR session */
+#bFull{position:relative}#bFull::after{content:'';position:absolute;inset:-7px}#bFull svg,#goFull svg{display:block;margin:auto}
+body.fs .fsIn,body:not(.fs) .fsOut,body.vr #bFull{display:none}
+#goRow{position:sticky;bottom:0;display:flex;gap:8px}#goRow #go{position:static}
+#goFull{margin-top:18px;min-width:52px;min-height:52px;border-radius:4px;border:1px solid #8ae4d1;background:#192e3a;color:#97ecd8;cursor:pointer;box-shadow:0 -10px 20px var(--panel)}
+#goFull:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-height:520px){#goFull{margin-top:10px;min-height:46px}}
 #travel{position:fixed;inset:0;z-index:15;display:none;place-items:center;padding:16px;background:rgba(14,26,43,.55);touch-action:pan-y}
 #travel.on{display:grid}
 #travel .card{width:min(460px,100%)}
@@ -161,11 +176,12 @@ body:not(.touch) #skills{right:auto;left:50%;bottom:10px;transform:translateX(-5
 body:not(.touch) #keys:not(.min){bottom:76px}
 body:not(.touch) .sk{width:48px;height:48px;font-size:7.5px;border-width:1.5px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none;background-color:rgba(14,26,43,.6)}
 body:not(.touch) #bRoom{width:56px;height:56px;font-size:9px;order:2}
-body:not(.touch) #bHit{order:1}body:not(.touch) #bKick{order:1}body:not(.touch) #bDash{order:1}body:not(.touch) #bSlam{order:1}body:not(.touch) #bThrow{order:3}body:not(.touch) #bShambles{order:4;font-size:6.5px}body:not(.touch) #bSpike{order:5}body:not(.touch) #bMes{order:6}body:not(.touch) #bSqueeze{order:7;width:48px;height:48px;font-size:6.5px}body:not(.touch) #bUlt{order:8}
+body:not(.touch) #bHit{order:1}body:not(.touch) #bKick{order:1}body:not(.touch) #bDash{order:1}body:not(.touch) #bSlam{order:1}body:not(.touch) #bThrow{order:3}body:not(.touch) #bShambles{order:4;font-size:6.5px}body:not(.touch) #bSpike{order:5}body:not(.touch) #bMes{order:6}body:not(.touch) #bUlt{order:8}
 body:not(.touch) #bJump{display:none}
+body:not(.touch) #bCut{position:relative;left:auto;bottom:auto;order:2;width:48px;height:48px;font-size:8px}
 #keys.min{padding:4px 10px;font-size:0}#keys.min kbd,#keys.min br{display:none}#keys.min::after{content:'H  controls';font-size:12px;color:#b9cde0}
 body.touch .sk{background-color:rgba(14,26,43,.5)}
-body.touch #stats .row span:not(#heartsBox){display:none}
+body.touch #stats .row span{display:none}
 body.touch #ultBar{width:110px}
 body.locked-on #cross{border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
 /* arena */
@@ -191,7 +207,7 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
 .sk::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(0,0,0,.6) var(--cd,0deg),transparent 0)}
 @media (max-height:450px){#ultBar,body.touch #ultBar{width:78px}#minimap{width:62px;height:62px}#hp{width:78px}#stats{padding:6px 9px;max-width:36vw}#stats h1{font-size:11px}#mission{font-size:11px;margin-top:5px;padding-top:5px}}
 @media (prefers-reduced-motion:reduce){#toast,#intro,#tint,.bar{transition:none}}
-#intro{place-items:center start;padding:clamp(12px,4vw,68px);background:#0b1826 url('assets/tex/harbour-cover.webp') 68% center/cover no-repeat}
+#intro{place-items:center start;padding:clamp(12px,4vw,68px);background:#0b1826}
 #intro .card{width:min(510px,100%);max-height:calc(100dvh - 28px);background:linear-gradient(125deg,rgba(8,22,35,.98),rgba(11,29,42,.94));border:1px solid #779c9b68;border-top:3px solid #8ae4d1;border-radius:4px;box-shadow:0 12px 48px #04101c80;padding:clamp(16px,2.6vw,36px)}
 #intro .edition{display:block;color:#a0dfcf;font:700 11px/1.3 system-ui;letter-spacing:.19em;text-transform:uppercase}
 #intro h2{font:900 clamp(36px,4.6vw,70px)/.98 Georgia,serif;letter-spacing:-.055em;color:#fff2d7;margin:9px 0 18px}
@@ -207,13 +223,13 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
 <body>
 <div id="stage"></div>
 <div id="tint"></div>
-<div class="hud" id="stats"><div id="charRow"><h1 id="charName">Surgeon's Room</h1><button id="bSwitch" aria-label="Switch character">⇄ Switch</button></div><div class="row"><span>Cuts <b id="sCut">0</b></span><span>Thrown <b id="sThrow">0</b></span><span id="heartsBox">♥ <b id="hearts">0</b></span></div><div id="mission"></div></div>
+<div class="hud" id="stats"><div id="charRow"><h1 id="charName">Surgeon's Room</h1><button id="bSwitch" aria-label="Switch character">⇄ Switch</button></div><div class="row"><span>Cuts <b id="sCut">0</b></span><span>Thrown <b id="sThrow">0</b></span></div><div id="mission"></div></div>
 <div class="hud" id="cross"></div>
-<div class="hud" id="hud2"><div id="hudTop"><button id="bMap" aria-label="Travel to another zone">🗺</button><button id="bSound" aria-label="Sound on or off">🔊</button><div id="stars"></div></div><div id="hp"><div id="hpFill"></div></div><div id="ultBar" aria-label="Ultimate charge"><div id="ultFill"></div></div><canvas id="minimap"></canvas></div>
+<div class="hud" id="hud2"><div id="hudTop"><button id="bFull" aria-label="Full screen" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path class="fsIn" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg></button><button id="bMap" aria-label="Travel to another zone">🗺</button><button id="bSound" aria-label="Sound on or off">🔊</button><div id="stars"></div></div><div id="hp"><div id="hpFill"></div></div><div id="ultBar" aria-label="Ultimate charge"><div id="ultFill"></div></div><canvas id="minimap"></canvas></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="district"></div>
 <div id="hurt"></div>
-<div id="impact"></div>
+<div id="slowfog"></div><div id="impact"></div>
 <div id="flash"></div>
 <div class="bar" id="lbTop"></div><div class="bar" id="lbBot"></div>
 <div id="titleCard"></div>
@@ -223,7 +239,7 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
 <div class="hud" id="arenaHud"><div class="side"><span id="aYouName"></span><div class="abar"><i id="aYouFill"></i></div></div><div class="mid"><b id="aRound">ROUND 1</b><span id="aScore">0 : 0</span></div><div class="side r"><span id="aFoeName"></span><div class="abar"><i id="aFoeFill"></i></div></div></div>
 <div id="arenaEnd"><div class="card"><h2 id="arenaEndTitle"></h2><p id="arenaEndSub"></p><button id="arenaRematch">Rematch</button><button id="arenaMenu">Menu</button></div></div>
 <div id="travel"></div>
-<div class="hud" id="keys"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump<br><kbd>R</kbd> ROOM (hold: bigger) · <kbd>Click</kbd> cut · <kbd>V</kbd> throw<br><kbd>E</kbd> Shambles · <kbd>Z</kbd> Takt · <kbd>C</kbd> Mes · <kbd>F</kbd> Squeeze · <kbd>X</kbd> Ult<br><kbd>Tab</kbd> switch character · Click: lock mouse, <kbd>Esc</kbd>: free cursor</div>
+<div class="hud" id="keys"><kbd>WASD</kbd> move (hold: run) · <kbd>Space</kbd> jump<br><kbd>R</kbd> DOMAIN (hold: bigger) · <kbd>Click</kbd> sword · <kbd>Shift</kbd> held (in your DOMAIN): cut · <kbd>V</kbd> throw<br><kbd>E</kbd> held: slow time, Teleport to what you aim at · <kbd>Z</kbd> Spire · <kbd>X</kbd> Ult<br><kbd>Tab</kbd> switch character · Click: lock mouse, <kbd>Esc</kbd>: free cursor</div>
 <div id="joy"><div id="knob"></div></div>
 <div class="hud" id="skills">
   <button class="sk" id="bHit" aria-label="Combo">HIT<span class="k">1</span></button>
@@ -231,41 +247,51 @@ body.arena #stats,body.arena #stars,body.arena #minimap,body.arena #bMap,body.ar
   <button class="sk" id="bDash" aria-label="Dash strike">DASH<span class="k">3</span></button>
   <button class="sk" id="bSlam" aria-label="Slam">SLAM<span class="k">4</span></button>
   <button class="sk" id="bUlt" aria-label="Ultimate">ULT<span class="k">X</span></button>
-  <button class="sk" id="bMes" aria-label="Mes, steal a heart">MES<span class="k">C</span></button>
-  <button class="sk" id="bShambles" aria-label="Shambles">SHAMBLES<span class="k">E</span></button>
-  <button class="sk" id="bSpike" aria-label="Takt spikes">TAKT<span class="k">Z</span></button>
-  <button class="sk" id="bRoom" aria-label="Open or close ROOM">ROOM<span class="k">R</span></button>
+  <button class="sk" id="bMes" aria-label="Fourth power">POWER<span class="k">C</span></button>
+  <button class="sk" id="bShambles" aria-label="Teleport">TELEPORT<span class="k">E</span></button>
+  <button class="sk" id="bSpike" aria-label="Spire: a rock spike">SPIRE<span class="k">Z</span></button>
+  <button class="sk" id="bRoom" aria-label="Open or close DOMAIN">DOMAIN<span class="k">R</span></button>
+  <button class="sk" id="bCut" aria-label="Cut mode: tap or drag to cut">CUT<span class="k">Shift</span></button>
   <button class="sk" id="bJump" aria-label="Jump">JUMP<span class="k">␣</span></button>
-  <button class="sk" id="bSqueeze" aria-label="Squeeze the heart">SQUEEZE<span class="k">F</span></button>
   <button class="sk" id="bThrow" aria-label="Throw">THROW<span class="k">V</span></button>
 </div>
 <div id="intro">
   <div class="card">
     <span class="edition">Fan Made · One Piece</span>
     <h2>Surgeon's Room</h2>
-    <div class="picks"><button class="pick sel" data-char="surgeon"><b>Surgeon</b>ROOM, cut, float, swap, steal hearts</button><button class="pick" data-char="blaze"><b>Blaze</b>Fire fists, pillars, dashes, a falling sun</button></div>
+    <div class="picks"><button class="pick sel" data-char="surgeon"><b>Surgeon</b>DOMAIN, cut, float, swap</button><button class="pick" data-char="blaze"><b>Blaze</b>Fire fists, pillars, dashes, a falling sun</button></div>
     <div class="modes"><button class="mode sel" data-mode="story"><b>Story</b>Missions and police</button><button class="mode" data-mode="free"><b>Free roam</b>No missions, no police</button><button class="mode" data-mode="arena"><b>Arena</b>Duel a rival fruit user</button><button class="mode" data-mode="vr" hidden><b>VR</b>Headset: the sword is in your hand</button></div>
     <div id="arenaOpts"><label>You <select id="arenaYou"></select></label><label>Rival <select id="arenaFoe"></select></label><label>Level <select id="arenaDiff"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label></div>
     <label class="zone">Start in <select id="zoneSel"></select></label>
+    <label class="zone cine">Time <select id="timeSel"><option value="day">Day</option><option value="evening">Evening</option></select></label>
     <label class="zone cine">Cinematics <select id="cineSel"><option value="full">Full</option><option value="short">Short</option><option value="off">Off</option></select></label>
     <details><summary>Controls &amp; world guide</summary>
     <p>Follow yellow markers for missions and coloured beams for hidden fruits. Eat a fruit to unlock its power. Switch fighters with Tab or ⇄.</p>
     <div class="ctl">
-      <div><h3>Keyboard and mouse</h3><ul><li>WASD move, Shift run, Space jump (tap: hop), Q roll</li><li>1 combo · 2 kicks · 3 dash strike · 4 slam (in the air: dive)</li><li>R: ROOM (hold for a bigger one)</li><li>Click inside the ROOM: cut</li><li>V: throw at the crosshair</li><li>E: Shambles · Z: Takt · C: Mes</li><li>F: squeeze a stolen heart</li><li>X: Ultimate when the gauge is full</li><li>Click locks the mouse to aim, Esc frees it</li></ul></div>
-      <div><h3>Touch</h3><ul><li>Left joystick: move (edge: run)</li><li>HIT combo · KICK · DASH · SLAM</li><li>Double-tap the joystick: roll</li><li>ROOM: tap, or hold for a bigger one</li><li>Tap the screen: cut</li><li>THROW, SHAMBLES, TAKT, MES</li><li>ULT glows when it is ready</li><li>Drag: camera, two fingers: zoom</li></ul></div>
+      <div><h3>Keyboard and mouse</h3><ul><li>WASD move (hold to run), Space jump (tap: hop), Q roll</li><li>1 combo · 2 kicks · 3 dash strike · 4 slam (in the air: dive)</li><li>R: DOMAIN (hold for a bigger one)</li><li>Click: sword · hold Shift inside your DOMAIN: the mouse is free, click or drag to cut</li><li>V: throw at the crosshair</li><li>E held: time slows; aim at something a moment to Teleport to it (let go: cancel)</li><li>Z: Spire</li><li>X: Ultimate when the gauge is full</li><li>Click locks the mouse to aim, Esc frees it</li></ul></div>
+      <div><h3>Touch</h3><ul><li>Left joystick: move (pushed far: run)</li><li>HIT combo · KICK · DASH · SLAM</li><li>Double-tap the joystick: roll</li><li>DOMAIN: tap, or hold for a bigger one</li><li>Tap the screen: sword · CUT (inside your DOMAIN): tap or drag to cut</li><li>TELEPORT: time slows, then tap what to Teleport to</li><li>THROW, SPIRE</li><li>ULT glows when it is ready</li><li>Drag: camera, two fingers: zoom</li></ul></div>
     </div>
     <p class="credit">Lower Manhattan buildings: deck.gl-data (MIT, Uber). Car models: Kenney.nl (CC0). Physics: Rapier. Rendering: three.js.</p>
     </details>
-    <button id="go" disabled>Loading…</button>
+    <p class="credit" id="a2hs" hidden>Full screen on iPhone: tap Share, then Add to Home Screen, and play from the new icon.</p>
+    <div id="goRow"><button id="go" disabled>Loading…</button><button id="goFull" aria-label="Full screen" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path class="fsIn" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg></button></div>
   </div>
 </div>
 <script>/* GitHub Pages lets browsers keep a page for 10 minutes: a cached page reloads once, with a new URL, when a newer build is out */
-(function () { var v = 'ef568bcfe5'; window.SR_VER = v; if (v.indexOf('__') === 0) return;
+(function () { var v = '2f5ebdd390'; window.SR_VER = v; if (v.indexOf('__') === 0) return;
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
     t = t.trim(); if (!/^[a-f0-9]{10}$/.test(t) || t === v) return;
     try { if (sessionStorage.getItem('sr-upd') === t) return; sessionStorage.setItem('sr-upd', t); } catch (e) { return; }
     var u = new URL(location.href); u.searchParams.set('b', t); location.replace(u.href); }).catch(function () {}); })();
 </script>
-<script src="game.js?v=ef568bcfe5"></script>
+<script>
+(function () {
+  var el = document.getElementById('timeSel'), forced = new URLSearchParams(location.search).get('time') === 'evening';
+  try { el.value = forced ? 'evening' : (localStorage.getItem('sr-time') === 'evening' ? 'evening' : 'day'); } catch (e) { el.value = forced ? 'evening' : 'day'; }
+  el.disabled = forced;
+  el.addEventListener('change', function () { try { localStorage.setItem('sr-time', el.value); location.reload(); } catch (e) { el.value = 'day'; } });
+})();
+</script>
+<script src="game.js?v=2f5ebdd390"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Surgeon's Room
 
-An open-world browser game. Open a ROOM anywhere in **real Lower Manhattan** and cut anything inside it: skyscrapers, taxis, trees, people. Float the pieces, throw them where you aim, swap places with Shambles, steal hearts, and finish with a cinematic ult. A second character, Blaze, fights with fire.
+An open-world browser game. Open a DOMAIN anywhere in **real Lower Manhattan** and cut anything inside it: skyscrapers, taxis, trees, people. Float the pieces, throw them where you aim, swap places with Teleport, steal hearts, and finish with a cinematic ult. A second character, Blaze, fights with fire.
 
 **Play:** https://azmigunalp.github.io/Surgeons-room/
 
@@ -24,26 +24,26 @@ An open-world browser game. Open a ROOM anywhere in **real Lower Manhattan** and
 | | Keyboard and mouse | Touch |
 |---|---|---|
 | Move / run / jump | WASD, Shift, Space (tap = hop) | left joystick (edge = run), JUMP |
-| Moves | 1 combo, 2 kicks, 3 dash strike, 4 slam (Surgeon: click with no ROOM = sword) | HIT, KICK, DASH, SLAM |
+| Moves | 1 combo, 2 kicks, 3 dash strike, 4 slam (Surgeon: click with no DOMAIN = sword) | HIT, KICK, DASH, SLAM |
 | Lock on a target | T or middle mouse | long-press the target |
 | Roll | Q or Left Ctrl | double-tap the joystick |
-| ROOM (hold = bigger) | R | ROOM |
+| DOMAIN (hold = bigger) | R | DOMAIN |
 | Cut | click | tap |
-| Throw / Shambles / Takt / Mes | V / E / Z / C | buttons |
+| Throw / Teleport / Spire / Extract | V / E / Z / C | buttons |
 | Squeeze a heart / Ult | F / X | SQUEEZE / ULT |
 | Switch power | Tab | ⇄ |
 | Travel | M | 🗺 |
 | Mouse | click locks the mouse to aim, Esc frees it | drag to look |
 
 ## VR controls
-Open the VR link in the headset's browser, press Play and allow VR. Turn your left palm down, hold the rear trigger to charge, then release. The ROOM expands from your body. Charge up to 2.4 seconds for a 75 m radius. With left hand tracking, pinch and release in the same pose. Stay inside to use ROOM powers.
+Open the VR link in the headset's browser, press Play and allow VR. Turn your left palm down, hold the rear trigger to charge, then release. The DOMAIN expands from your body. Charge up to 2.4 seconds for a 75 m radius. With left hand tracking, pinch and release in the same pose. Stay inside to use DOMAIN powers.
 
 | | Left hand | Right hand |
 |---|---|---|
 | Stick | walk where you look (push all the way to run), click = ult | left / right = turn 30 degrees, up / down = move a grabbed piece away / closer, click = throw everything |
-| Trigger | ROOM, palm down | swing the blade freely to cut inside the ROOM or strike within reach |
+| Trigger | DOMAIN, palm down | swing the blade freely to cut inside the DOMAIN or strike within reach |
 | Grip | point at floating debris and hold, reach forward or pull back to adjust distance, release to park it | grab what the sword points at, flick and let go to throw |
-| Buttons | X Mes, palm-down trigger again to close ROOM, Y jump | A squeeze a stolen heart, B Shambles |
+| Buttons | X Extract, palm-down trigger again to close DOMAIN, Y jump | A squeeze a stolen heart, B Teleport |
 
 
 ## Credits
